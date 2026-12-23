@@ -1,0 +1,72 @@
+newmtl steel
+Kd 0.34 0.41 0.43
+newmtl concrete
+Kd 0.44 0.46 0.44
+map_Kd textures/concrete.png
+newmtl brick
+Kd 0.28 0.38 0.40
+map_Kd textures/brick.png
+newmtl wood
+Kd 0.42 0.29 0.18
+map_Kd textures/wood.png
+newmtl screen
+Kd 0.23 0.78 0.69
+map_Kd textures/screen.png
+newmtl paper
+Kd 0.86 0.85 0.77
+map_Kd textures/paper.png
+newmtl jacketAmber
+Kd 0.36 0.23 0.17
+newmtl coatNavy
+Kd 0.15 0.17 0.19
+newmtl hoodieTeal
+Kd 0.24 0.25 0.20
+newmtl trousers
+Kd 0.16 0.19 0.22
+newmtl boots
+Kd 0.055 0.07 0.08
+newmtl shirt
+Kd 0.78 0.75 0.66
+newmtl skin
+Kd 0.73 0.51 0.36
+newmtl skinDark
+Kd 0.43 0.27 0.18
+newmtl hair
+Kd 0.075 0.06 0.052
+newmtl eyeWhite
+Kd 0.86 0.85 0.75
+newmtl lip
+Kd 0.33 0.15 0.12
+newmtl badge
+Kd 0.70 0.57 0.31
+newmtl zip
+Kd 0.55 0.62 0.60
+newmtl chalk
+Kd 0.85 0.83 0.68
+newmtl amber
+Kd 0.95 0.65 0.23
+newmtl teal
+Kd 0.51 0.37 0.19
+newmtl glass
+Kd 0.27 0.29 0.30
+newmtl red
+Kd 0.64 0.20 0.14
+newmtl dark
+Kd 0.10 0.14 0.17
+newmtl leaf
+Kd 0.19 0.31 0.20
+newmtl shadow
+Kd 0.10 0.13 0.14
+newmtl blueGlove
+Kd 0.13 0.31 0.39
+
+newmtl silverHair
+Kd 0.75 0.76 0.74
+newmtl porcelainBlue
+Kd 0.14 0.28 0.49
+
+newmtl marthaDress
+Kd 0.40 0.30 0.36
+
+newmtl marthaCoat
+Kd 0.30 0.26 0.34

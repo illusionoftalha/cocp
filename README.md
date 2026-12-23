@@ -18,4 +18,3 @@ Local saves are created in `data/` and are excluded from Git.
 
 Asset terms are in [assets/MODEL-LICENSE.txt](assets/MODEL-LICENSE.txt)
 and [assets/audio/LICENSE.txt](assets/audio/LICENSE.txt).
-

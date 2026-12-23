@@ -1,0 +1,8 @@
+Crime of Circuit original 3D models and procedural textures
+
+All models in models/, materials.mtl and textures/ were generated specifically
+for this project by GenerateModels.java. No downloaded third-party meshes
+were used. These generated assets are dedicated to the public domain under
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+You may use, modify and redistribute them without attribution.
+The Java source has separate terms.
