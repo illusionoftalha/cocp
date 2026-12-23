@@ -21,6 +21,22 @@ final class ArduinoLink implements AutoCloseable {
                     });
     private boolean connected, closed;
 
+    private static final String PORT_SCAN =
+            "$ports=[System.IO.Ports.SerialPort]::GetPortNames(); "
+                    + "$uno=@(); try { "
+                    + "$r=[Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("
+                    + "'SYSTEM\\CurrentControlSet\\Enum\\USB'); "
+                    + "if ($r) { foreach ($v in $r.GetSubKeyNames()) { "
+                    + "$k=$r.OpenSubKey($v); if (!$k) { continue }; "
+                    + "foreach ($i in $k.GetSubKeyNames()) { "
+                    + "$d=$k.OpenSubKey($i); if (!$d) { continue }; "
+                    + "$n=$d.GetValue('FriendlyName'); "
+                    + "if ($n -match 'Arduino +Uno.*[(](COM[0-9]+)[)]') { $uno += $Matches[1] }; "
+                    + "$d.Close() }; $k.Close() }; $r.Close() } "
+                    + "} catch { $uno=@() }; "
+                    + "foreach ($p in $ports) { if ($uno -contains $p) { "
+                    + "Write-Output ($p + '|UNO') } else { Write-Output $p } }";
+
     static ArduinoLink open() throws Exception {
         String port = System.getProperty("cocp.arduino.port");
         if (port == null || port.isBlank()) {
@@ -30,24 +46,37 @@ final class ArduinoLink implements AutoCloseable {
                                     "-NoProfile",
                                     "-NonInteractive",
                                     "-Command",
-                                    "[System.IO.Ports.SerialPort]::GetPortNames()")
+                                    PORT_SCAN)
                             .start();
             if (!scan.waitFor(60, TimeUnit.SECONDS)) {
                 scan.destroyForcibly();
                 throw new IOException("Windows port detection timed out.");
             }
-            List<String> ports =
+            List<String> scanned =
                     new BufferedReader(
                                     new InputStreamReader(
                                             scan.getInputStream(), StandardCharsets.UTF_8))
                             .lines()
                             .map(String::trim)
+                            .toList();
+            List<String> ports =
+                    scanned.stream()
+                            .map(p -> p.replace("|UNO", ""))
                             .filter(p -> p.matches("(?i)COM[1-9][0-9]*"))
+                            .distinct()
                             .sorted()
+                            .toList();
+            List<String> unoPorts =
+                    scanned.stream()
+                            .filter(p -> p.endsWith("|UNO"))
+                            .map(p -> p.substring(0, p.length() - 4))
+                            .filter(ports::contains)
+                            .distinct()
                             .toList();
             if (ports.isEmpty())
                 throw new IOException("No COM port found. Connect the UNO by USB and try again.");
             if (ports.size() == 1) port = ports.get(0);
+            else if (unoPorts.size() == 1) port = unoPorts.get(0);
             else
                 port =
                         (String)
