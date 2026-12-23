@@ -18,3 +18,11 @@ Local saves are created in `data/` and are excluded from Git.
 
 Asset terms are in [assets/MODEL-LICENSE.txt](assets/MODEL-LICENSE.txt)
 and [assets/audio/LICENSE.txt](assets/audio/LICENSE.txt).
+
+## Team contributions
+
+| Member | Contribution |
+| --- | --- |
+| Bareera Khan | Created the bridge between the breadboard, Arduino, and code |
+| Anousha Salman (26SP-007-SE) | GUI |
+| Talha Bin Khalid (26SP-040-SE) | Supporting classes |
