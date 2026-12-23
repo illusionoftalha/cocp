@@ -23,6 +23,6 @@ and [assets/audio/LICENSE.txt](assets/audio/LICENSE.txt).
 
 | Member | Contribution |
 | --- | --- |
-| Bareera Khan | Created the bridge between the breadboard, Arduino, and code |
-| Anousha Salman (26SP-007-SE) | GUI |
-| Talha Bin Khalid (26SP-040-SE) | Supporting classes |
+| Bareera Khan (26SP-016-SE) | Developed the bridge connecting the Java code, Arduino, and breadboard. |
+| Anousha Salman (26SP-007-SE) | Developed the GUI, including game screens, menus, and visual interactions. |
+| Talha Bin Khalid (26SP-040-SE) | Developed supporting Java classes for game state, data management, and core program operations. |
